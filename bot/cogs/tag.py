@@ -6,9 +6,9 @@ from pathlib import Path
 from bot.emojis import EMOJI_DATA, emoji_tag
 
 # ================= НАСТРОЙКИ =================
-ALLOWED_USER_ID = 123456789012345678   # <--- ВПИШИ СЮДА ЧИСЛОВОЙ ID АККАУНТА thep1neyyy
-GUILD_ID = 123456789012345678          # <--- ВПИШИ СЮДА ID ТВОЕГО СЕРВЕРА
-TAG_ROLE_ID = 123456789012345678       # <--- ВПИШИ СЮДА ID РОЛИ @MOUE
+ALLOWED_USER_ID = 1485861121679294504   # <--- ВПИШИ СЮДА ЧИСЛОВОЙ ID АККАУНТА thep1neyyy
+GUILD_ID = 1562151128278507600        # <--- ВПИШИ СЮДА ID ТВОЕГО СЕРВЕРА
+TAG_ROLE_ID = 1562151128299216952      # <--- ВПИШИ СЮДА ID РОЛИ @MOUE
 
 BANNER_PATH = Path("assets.tag_banner.png")
 GUIDE_PATH = Path("assetstag_guide.png")
