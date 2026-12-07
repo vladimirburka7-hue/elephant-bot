@@ -32,8 +32,7 @@ class CommunityBot(commands.Bot):
         await self.load_extension("bot.cogs.tickets")
         await self.load_extension("bot.cogs.economy")
         await self.load_extension("bot.cogs.reaction_roles")
-        await self.load_extension("bot.cogs.banner_cog")
-
+        await self.load_extension("bot.cogs.tag")
 
         # Регистрируем постоянные кнопки
         self.add_view(ApplicationsPanelView())
