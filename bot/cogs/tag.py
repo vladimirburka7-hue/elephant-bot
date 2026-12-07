@@ -10,8 +10,8 @@ ALLOWED_USER_ID = 1485861121679294504   # <--- ВПИШИ СЮДА ЧИСЛОВ�
 GUILD_ID = 1562151128278507600        # <--- ВПИШИ СЮДА ID ТВОЕГО СЕРВЕРА
 TAG_ROLE_ID = 1562151128299216952      # <--- ВПИШИ СЮДА ID РОЛИ @MOUE
 
-BANNER_PATH = Path("assets.tag_banner.png")
-GUIDE_PATH = Path("assetstag_guide.png")
+BANNER_PATH = Path("assets/assets.tag_banner.png")
+GUIDE_PATH = Path("assets/assetstag_guide.png")
 # =============================================
 
 
