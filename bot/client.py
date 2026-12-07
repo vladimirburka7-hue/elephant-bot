@@ -11,6 +11,8 @@ from bot.ui.containers import ApplicationsPanelView, GuidePanelView
 
 log = logging.getLogger("community_bot")
 
+MAIN_GUILD_ID = 1562151128278507600
+
 
 class CommunityBot(commands.Bot):
     async def setup_hook(self) -> None:
@@ -38,19 +40,14 @@ class CommunityBot(commands.Bot):
         self.add_view(ApplicationsPanelView())
         self.add_view(GuidePanelView())
 
-        test_guild_id = os.getenv("TEST_GUILD_ID", "").strip()
-        if test_guild_id:
-            try:
-                guild = discord.Object(id=int(test_guild_id))
-            except ValueError as exc:
-                raise RuntimeError("TEST_GUILD_ID должен быть числовым ID сервера.") from exc
-            self.tree.copy_global_to(guild=guild)
-            synced = await self.tree.sync(guild=guild)
-            log.info("Синхронизировано %d команд для тестового сервера %s", len(synced), test_guild_id)
-        else:
-            synced = await self.tree.sync()
-            log.info("Синхронизировано %d глобальных команд", len(synced))
-            log.warning("Глобальные команды могут появиться не сразу; для теста укажи TEST_GUILD_ID в .env.")
+        # Мгновенная синхронизация всех команд (включая /tag) для твоего сервера
+        guild = discord.Object(id=MAIN_GUILD_ID)
+        self.tree.copy_global_to(guild=guild)
+        synced = await self.tree.sync(guild=guild)
+        log.info("Мгновенно синхронизировано %d команд для сервера %s", len(synced), MAIN_GUILD_ID)
+
+        # Глобальная синхронизация
+        await self.tree.sync()
 
     async def on_ready(self) -> None:
         log.info("Бот вошёл в Discord как %s", self.user)
